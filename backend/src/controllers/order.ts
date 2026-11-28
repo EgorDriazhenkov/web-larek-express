@@ -88,7 +88,7 @@ const createOrder = async (req:Request, res:Response, next:NextFunction) => {
     if (error instanceof MongooseError.ValidationError) {
       return next(new BadRequestError(error.message));
     }
-    next(error);
+    return next(error);
   }
   return res.send({
     id: faker.string.uuid(),
