@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
 interface IImage {
   fileName: string,
@@ -19,8 +19,8 @@ const imageSchema = new mongoose.Schema<IImage>({
   },
   originalName: {
     type: String,
-  }
-})
+  },
+});
 
 const productSchema = new mongoose.Schema<IProduct>({
   title: {
@@ -28,24 +28,24 @@ const productSchema = new mongoose.Schema<IProduct>({
     required: [true, 'Поле "title" должно быть заполнено'],
     minlength: [2, 'Минимальная длина поля "title" - 2'],
     maxlength: [30, 'Максимальная длина поля "title" - 30'],
-    unique: true
+    unique: true,
   },
   image: {
     type: imageSchema,
-    required: [true, 'Поле "image" должно быть заполнено']
+    required: [true, 'Поле "image" должно быть заполнено'],
   },
   category: {
     type: String,
-    required: [true, 'Поле "category" должно быть заполнено']
+    required: [true, 'Поле "category" должно быть заполнено'],
   },
   description: {
-    type: String
+    type: String,
   },
   price: {
     type: Number,
-    default: null
-  }
+    default: null,
+  },
 
-})
+});
 
 export default mongoose.model<IProduct>('product', productSchema);
