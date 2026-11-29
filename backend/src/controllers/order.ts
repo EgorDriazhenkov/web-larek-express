@@ -77,14 +77,14 @@ const orderSchema = new mongoose.Schema<IOrder>({
   },
 });
 
-const OrdetValidator = mongoose.model<IOrder>('order', orderSchema);
+const OrderValidator = mongoose.model<IOrder>('order', orderSchema);
 
 const createOrder = async (req:Request, res:Response, next:NextFunction) => {
-  const order = new OrdetValidator(req.body);
+  const order = new OrderValidator(req.body);
 
   try {
     await order.validate();
-  } catch (error: any) {
+  } catch (error) {
     if (error instanceof MongooseError.ValidationError) {
       return next(new BadRequestError(error.message));
     }

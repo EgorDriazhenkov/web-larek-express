@@ -10,7 +10,7 @@ export const returnAllProducts = (
   next:NextFunction,
 ) => Product.find({})
   .then((product) => res.send({ items: product, total: product.length }))
-  .catch((error: any) => {
+  .catch((error: Error) => {
     if (error instanceof Error && error.message.includes('E11000')) {
       return next(new ConflictError(error.message));
     }
@@ -26,7 +26,7 @@ export const createProduct = (
   next:NextFunction,
 ) => Product.create(req.body)
   .then((product) => res.send({ item: product }))
-  .catch((error: any) => {
+  .catch((error: Error) => {
     if (error instanceof Error && error.message.includes('E11000')) {
       return next(new ConflictError(error.message));
     }
